@@ -134,6 +134,10 @@ final class ConfigurationScreenTest extends WebIntegrationTestCase
         $this->save($this->configurationPage(), $taxRule);
 
         $this->assertPostage(10.55, 0.55);
+        // Order edition and quotes ask for the tax without naming a rule.
+        $quoted = (new CustomDelivery())->buildOrderPostage(10.0, $this->country, 'en_US');
+        self::assertEqualsWithDelta(10.55, (float) $quoted->getAmount(), 0.001);
+        self::assertEqualsWithDelta(0.55, (float) $quoted->getAmountTax(), 0.001);
     }
 
     #[Test]

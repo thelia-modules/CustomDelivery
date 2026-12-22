@@ -1,3 +1,8 @@
+# 4.2.3
+
+- "No taxes" now leaves the postage untaxed, even when the shop has a delivery tax rule. The former empty entry is renamed "Default delivery tax rule": a shop configured before keeps charging the same amounts. To stop taxing the postage, choose "No taxes" and save.
+- Configuration card title without its trailing period.
+
 # 4.2.1
 
 - A slice price, maximum price or maximum weight keeps its decimal point: "5.90" and "5,90" are both saved as 5.9, and a value shown as 9.9 is saved back as 9.9 instead of 99. A slice saved with the former behaviour keeps the value it was saved with and has to be corrected by hand.

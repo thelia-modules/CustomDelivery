@@ -235,11 +235,13 @@ class CustomDelivery extends AbstractDeliveryModuleWithState implements Delivery
      */
     public function getPostageTaxRuleId(): ?int
     {
-        if (self::NO_TAX_RULE_ID === (int) ConfigQuery::read(self::CONFIG_TAX_RULE_ID)) {
+        $chosenTaxRuleId = (int) ConfigQuery::read(self::CONFIG_TAX_RULE_ID);
+
+        if (self::NO_TAX_RULE_ID === $chosenTaxRuleId) {
             return null;
         }
 
-        return parent::getPostageTaxRuleId();
+        return $chosenTaxRuleId > 0 ? $chosenTaxRuleId : parent::getPostageTaxRuleId();
     }
 
     public function update($currentVersion, $newVersion, ?ConnectionInterface $con = null): void

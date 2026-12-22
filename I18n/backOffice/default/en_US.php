@@ -4,7 +4,7 @@ return array(
     'Actions' => 'Actions',
     'Add this price slice' => 'Add this price slice',
     'Area : ' => 'Area : ',
-    'Configuration.' => 'Configuration.',
+    'Configuration' => 'Configuration',
     'Delete this price slice' => 'Delete this price slice',
     'Message' => 'Message',
     'Default delivery tax rule' => 'Default delivery tax rule',

@@ -1,3 +1,7 @@
+# 4.2.4
+
+- The tax rule chosen on the configuration page also applies when an order is edited in the back office and on quotes. Both used the default delivery tax rule instead.
+
 # 4.2.3
 
 - "No taxes" now leaves the postage untaxed, even when the shop has a delivery tax rule. The former empty entry is renamed "Default delivery tax rule": a shop configured before keeps charging the same amounts. To stop taxing the postage, choose "No taxes" and save.

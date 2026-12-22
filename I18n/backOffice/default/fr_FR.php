@@ -4,7 +4,7 @@ return array(
     'Actions' => 'Actions',
     'Add this price slice' => 'Ajouter cette tranche',
     'Area : ' => 'Zone :',
-    'Configuration.' => 'Configuration.',
+    'Configuration' => 'Configuration',
     'Delete this price slice' => 'Supprimer cette tranche',
     'Message' => 'Message',
     'Default delivery tax rule' => 'Règle de taxe de livraison par défaut',

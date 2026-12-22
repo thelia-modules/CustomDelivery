@@ -61,6 +61,12 @@ class CustomDelivery extends AbstractDeliveryModuleWithState implements Delivery
     const DEFAULT_TRACKING_URL = '%ID%';
 
     /**
+     * Stored under CONFIG_TAX_RULE_ID when the postage must stay untaxed. An empty value or
+     * zero means the default delivery tax rule.
+     */
+    const NO_TAX_RULE_ID = -1;
+
+    /**
      * Where the core reads the tracking address of a delivery module (see the parcel
      * tracking link of Thelia 3.3). Written as a string so the module keeps loading on
      * an older core.
@@ -222,6 +228,18 @@ class CustomDelivery extends AbstractDeliveryModuleWithState implements Delivery
         }
 
         ConfigQuery::write(self::CONFIG_TRACKING_URL, self::DEFAULT_TRACKING_URL);
+    }
+
+    /**
+     * Also read by the core when it taxes a postage without naming a rule: order edition, quotes.
+     */
+    public function getPostageTaxRuleId(): ?int
+    {
+        if (self::NO_TAX_RULE_ID === (int) ConfigQuery::read(self::CONFIG_TAX_RULE_ID)) {
+            return null;
+        }
+
+        return parent::getPostageTaxRuleId();
     }
 
     public function update($currentVersion, $newVersion, ?ConnectionInterface $con = null): void

@@ -33,7 +33,7 @@ class ConfigurationForm extends BaseForm
 {
     public function checkTaxRuleId($value, ExecutionContextInterface $context)
     {
-        if (0 !== intval($value)) {
+        if (!in_array(intval($value), [0, CustomDelivery::NO_TAX_RULE_ID], true)) {
             if (null === TaxRuleQuery::create()->findPk($value)) {
                 $context->addViolation(
                     $this->trans(

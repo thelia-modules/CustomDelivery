@@ -7,6 +7,7 @@ return array(
     'Configuration.' => 'Configuration.',
     'Delete this price slice' => 'Delete this price slice',
     'Message' => 'Message',
+    'Default delivery tax rule' => 'Default delivery tax rule',
     'No taxes' => 'No taxes',
     'Price (%symbol)' => 'Price (%symbol)',
     'Save' => 'Save',

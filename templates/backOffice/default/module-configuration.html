@@ -24,7 +24,8 @@
                         <label for="{$label_attr.for}" class="control-label">{$label} : </label>
 
                         <select id="{$label_attr.for}" name="{$name}" class="form-control">
-                            <option value="" {if $value == 0}selected="selected"{/if}>{intl l="No taxes" d="customdelivery.bo.default"}</option>
+                            <option value="" {if $value == 0}selected="selected"{/if}>{intl l="Default delivery tax rule" d="customdelivery.bo.default"}</option>
+                            <option value="-1" {if $value == -1}selected="selected"{/if}>{intl l="No taxes" d="customdelivery.bo.default"}</option>
                             {loop name='tax-rule-admin' type="tax-rule" backend_context="on"}
                             <option value="{$ID}" {if $value == $ID}selected="selected"{/if}>{$ID}: {$TITLE}</option>
                             {/loop}

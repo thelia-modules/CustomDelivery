@@ -38,6 +38,9 @@
             <select id="{{ form.tax.vars.id }}" name="{{ form.tax.vars.full_name }}"
                     class="form-select{{ form.tax.vars.errors|length ? ' is-invalid' : '' }}">
                 <option value="" {% if form.tax.vars.value == 0 %}selected{% endif %}>
+                    {{ 'Default delivery tax rule'|trans({}, 'customdelivery.bo.default') }}
+                </option>
+                <option value="-1" {% if form.tax.vars.value == -1 %}selected{% endif %}>
                     {{ 'No taxes'|trans({}, 'customdelivery.bo.default') }}
                 </option>
                 {% for taxRule in taxRules %}
